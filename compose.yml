@@ -1,0 +1,21 @@
+services:
+  spring-server:
+    image: 127358876486.dkr.ecr.ap-northeast-2.amazonaws.com/spring-server:latest
+    ports:
+      - 8080:8080
+    depends_on:
+      my-db:
+        condition: service_healthy
+  my-db:
+    image: mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: 12345678
+      MYSQL_DATABASE: mydb
+    volumes:
+      - ./mysql_data:/var/lib/mysql
+    ports:
+      - 3306:3306
+    healthcheck:
+      test: [ "CMD", "mysqladmin", "ping" ]
+      interval: 5s
+      retries: 10
